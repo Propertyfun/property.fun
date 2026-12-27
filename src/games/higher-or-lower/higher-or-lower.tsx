@@ -8,6 +8,7 @@ import { buttonClass } from "@/components/button";
 import { DataCredit } from "@/components/data-credit";
 import { FooterLinks } from "@/components/footer-links";
 import { Scene } from "@/components/scene";
+import { ScoreBoard } from "@/components/score-board";
 import { site } from "@/config";
 import { saveBestStreak, useBestStreak } from "./best-streak";
 import { CountUp } from "./count-up";
@@ -179,10 +180,10 @@ export function HigherOrLower() {
             className="h-[clamp(44px,10svh,88px)] w-auto"
           />
         </Link>
-        <dl className="flex gap-4 rounded-2xl bg-navy px-4 py-1.5 text-button leading-tight font-medium">
-          <Score label="Streak" value={game?.streak ?? 0} />
-          <Score label="Best" value={best} />
-        </dl>
+        <ScoreBoard
+          current={game ? { label: "Streak", value: game.streak } : undefined}
+          best={best > 0 ? best : undefined}
+        />
       </header>
 
       <div className="flex w-[min(100vw-16px,86svh,900px)] flex-1 flex-col justify-center">
@@ -229,17 +230,6 @@ export function HigherOrLower() {
         <FooterLinks className="pt-1 font-medium" />
       </footer>
     </main>
-  );
-}
-
-function Score({ label, value }: { label: string; value: number }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd className="text-[1.35em] leading-none font-bold tabular-nums">
-        {value}
-      </dd>
-    </div>
   );
 }
 

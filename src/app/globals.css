@@ -25,6 +25,9 @@
 
   --animate-bump: bump 0.4s ease-out;
   --animate-fade-in: fade-in 0.5s 0.35s ease-out both;
+  --animate-slide-in: slide-in 0.5s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-slide-open: slide-open 0.5s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1)
+    both;
   --animate-gavel-wave: gavel-wave 0.8s ease-in-out infinite;
   --animate-gavel-strike: gavel-strike 0.7s ease-in both;
 
@@ -68,6 +71,21 @@
   }
   @keyframes fade-in {
     from {
+      opacity: 0;
+    }
+  }
+  /* The scores arriving from the right as a first game starts */
+  @keyframes slide-in {
+    from {
+      transform: translateX(calc(100% + 2rem));
+      opacity: 0;
+    }
+  }
+  /* A score sliding open beside one that's already there */
+  @keyframes slide-open {
+    from {
+      grid-template-columns: 0fr;
+      padding-right: 0;
       opacity: 0;
     }
   }

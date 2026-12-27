@@ -7,6 +7,7 @@ import logo from "@/assets/logo.webp";
 import { buttonClass } from "@/components/button";
 import { FooterLinks } from "@/components/footer-links";
 import { Scene } from "@/components/scene";
+import { ScoreBoard } from "@/components/score-board";
 import { site } from "@/config";
 import { AuctioneerArt, auctioneerBox, type Gavel } from "./auctioneer-art";
 import { saveBestWinnings, useBestWinnings } from "./best-winnings";
@@ -148,19 +149,19 @@ export function Auctioneer() {
             className="h-[clamp(44px,10svh,88px)] w-auto"
           />
         </Link>
-        <dl className="flex gap-4 rounded-2xl bg-navy px-4 py-1.5 text-button leading-tight font-medium">
-          <Score
-            label={game && isOver(game) ? "You won" : "Playing for"}
-            value={formatMoney(
-              game
-                ? isOver(game)
-                  ? moneyHeld(game)
-                  : ladder[game.index]
-                : ladder[0],
-            )}
-          />
-          <Score label="Best" value={formatMoney(best)} />
-        </dl>
+        <ScoreBoard
+          current={
+            game
+              ? {
+                  label: isOver(game) ? "You won" : "Playing for",
+                  value: formatMoney(
+                    isOver(game) ? moneyHeld(game) : ladder[game.index],
+                  ),
+                }
+              : undefined
+          }
+          best={best > 0 ? formatMoney(best) : undefined}
+        />
       </header>
 
       <div
@@ -248,17 +249,6 @@ function moneyHeld({ phase, index }: Game): number {
  */
 function ladderStep(game: Game): number {
   return isOver(game) ? ladder.indexOf(moneyHeld(game)) : game.index;
-}
-
-function Score({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd className="text-[1.25em] leading-none font-bold tabular-nums">
-        {value}
-      </dd>
-    </div>
-  );
 }
 
 /** Where the auctioneer stands, as percentages of the scene. The hill hides the foot of the rostrum. */
