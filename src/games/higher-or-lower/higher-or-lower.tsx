@@ -22,7 +22,7 @@ import {
   type Home,
   type HomeType,
 } from "./game";
-import { HomeArt } from "./home-art";
+import { HomeArt, homeArtBox } from "./home-art";
 
 type Standing = Pick<Home, "type"> & { id: number | string };
 
@@ -201,8 +201,26 @@ function Score({ label, value }: { label: string; value: number }) {
 /**
  * The brow of the hill is close to an arc of a large circle, so homes are placed
  * by turning them around its centre. They follow the slope as they move.
+ *
+ * Measured in the scene's units, then turned into percentages of its size.
  */
 const hill = { x: 627, top: 574, radius: 2143 };
+const scale = 1.15;
+const box = {
+  width: homeArtBox.width * scale,
+  height: homeArtBox.height * scale,
+  // Set slightly into the grass, so the whole base touches the curve
+  top: hill.top + 14 - homeArtBox.above * scale,
+};
+const percent = (part: number, whole: number) =>
+  `${((part / whole) * 100).toFixed(3)}%`;
+
+const homeBox = {
+  left: percent(hill.x - box.width / 2, 1254),
+  top: percent(box.top - 100, 1045),
+  width: percent(box.width, 1254),
+};
+const transformOrigin = `50% ${percent(hill.top + hill.radius - box.top, box.height)}`;
 
 const spots = {
   gone: { transform: "rotate(-25deg)", opacity: 0 },
@@ -213,19 +231,18 @@ type Spot = keyof typeof spots;
 
 function StandingHome({ type, spot }: { type: HomeType; spot: Spot }) {
   return (
-    <g transform={`translate(${hill.x} ${hill.top + hill.radius})`}>
-      <g
-        className="transition-[transform,opacity] duration-800 ease-in-out motion-reduce:transition-none"
-        style={spots[spot]}
+    <div
+      aria-hidden="true"
+      className="absolute transition-[transform,opacity] duration-800 ease-in-out will-change-[transform,opacity] motion-reduce:transition-none"
+      style={{ ...homeBox, transformOrigin, ...spots[spot] }}
+    >
+      <div
+        className="animate-roll-in motion-reduce:animate-none"
+        style={{ transformOrigin }}
       >
-        <g className="animate-roll-in motion-reduce:animate-none">
-          {/* Set slightly into the grass, so the whole base touches the curve */}
-          <g transform={`translate(0 ${14 - hill.radius}) scale(1.15)`}>
-            <HomeArt type={type} />
-          </g>
-        </g>
-      </g>
-    </g>
+        <HomeArt type={type} />
+      </div>
+    </div>
   );
 }
 

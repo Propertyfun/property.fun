@@ -134,10 +134,17 @@ const art: Record<HomeType, { outline: string; details: ReactNode }> = {
   },
 };
 
+/** Room for the largest home and its outline, above and around the doorstep. */
+export const homeArtBox = { width: 440, height: 415, above: 400 };
+
 export function HomeArt({ type }: { type: HomeType }) {
   const { outline, details } = art[type];
+  const { width, height, above } = homeArtBox;
   return (
-    <>
+    <svg
+      viewBox={`${-width / 2} ${-above} ${width} ${height}`}
+      className="block w-full"
+    >
       <path
         d={outline}
         fill={navy}
@@ -146,6 +153,6 @@ export function HomeArt({ type }: { type: HomeType }) {
         strokeLinejoin="round"
       />
       {details}
-    </>
+    </svg>
   );
 }

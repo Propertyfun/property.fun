@@ -4,8 +4,12 @@ import { Clouds } from "./clouds";
 /**
  * The landscape behind the logo. It uses the logo artwork's coordinate system
  * (1254 units wide), so the hill and skyline line up with it at every size and
- * spill out past the viewBox to the edges of the screen. Children are drawn
- * standing behind the brow of the hill.
+ * spill out past the viewBox to the edges of the screen. Children sit between
+ * the skyline and the hill.
+ *
+ * Anything that moves must be its own HTML element, never part of these SVGs.
+ * Otherwise the browser redraws the whole landscape on every frame, which is
+ * slow on phones.
  */
 
 type Building = {
@@ -98,6 +102,30 @@ export function Scene({ children }: { children?: ReactNode }) {
         aria-hidden="true"
         className="absolute inset-0 size-full overflow-visible"
       >
+        <g fill="#0157bd">
+          {buildings.map(({ x, width, top }) => (
+            <rect
+              key={x}
+              x={x}
+              y={top}
+              width={width}
+              height={1000 - top}
+              rx={12}
+            />
+          ))}
+        </g>
+        <g fill="#f4ee8e">
+          {buildings.map((building) => (
+            <Windows key={building.x} {...building} />
+          ))}
+        </g>
+      </svg>
+      {children}
+      <svg
+        viewBox="0 100 1254 1045"
+        aria-hidden="true"
+        className="absolute inset-0 size-full overflow-visible"
+      >
         <defs>
           <linearGradient
             id="ground"
@@ -122,25 +150,6 @@ export function Scene({ children }: { children?: ReactNode }) {
           </filter>
           <path id="hill" d={hillPath} />
         </defs>
-        <g fill="#0157bd">
-          {buildings.map(({ x, width, top }) => (
-            <rect
-              key={x}
-              x={x}
-              y={top}
-              width={width}
-              height={1000 - top}
-              rx={12}
-            />
-          ))}
-        </g>
-        <g fill="#f4ee8e">
-          {buildings.map((building) => (
-            <Windows key={building.x} {...building} />
-          ))}
-        </g>
-
-        {children}
 
         {/* Stacked copies of one curve: highlight, grass, shade, then ground */}
         <use href="#hill" fill="#dff734" />
