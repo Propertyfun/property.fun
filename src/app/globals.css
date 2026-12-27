@@ -19,8 +19,10 @@
 
   --animate-pop: pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
   --animate-float: float 150s linear infinite;
-  --animate-roll-in: roll-in 0.8s ease-in-out both;
-  --animate-slide-over: slide-over 0.8s ease-in-out both;
+  --animate-roll-in: roll-in 0.6s 0.3s ease-out both;
+  --animate-grow: grow 0.55s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-shrink: shrink 0.35s cubic-bezier(0.4, -0.4, 0.9, 0.5) both;
+
   --animate-bump: bump 0.4s ease-out;
   --animate-fade-in: fade-in 0.5s 0.35s ease-out both;
 
@@ -38,17 +40,22 @@
       transform: translateX(100vw);
     }
   }
-  /* A new home arriving over the hill from the right */
+  /* A new home arriving along the hill, from the side it will stand on */
   @keyframes roll-in {
     from {
-      transform: rotate(17deg);
+      transform: rotate(var(--roll-from));
       opacity: 0;
     }
   }
-  /* A home's details following it from the right column to the left */
-  @keyframes slide-over {
+  /* Homes coming out of the ground for a new game, and going back into it */
+  @keyframes grow {
     from {
-      transform: translateX(calc(100% + 12px));
+      transform: scale(0);
+    }
+  }
+  @keyframes shrink {
+    to {
+      transform: scale(0);
     }
   }
   /* A price landing on its final figure */

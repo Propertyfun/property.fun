@@ -20,7 +20,9 @@ export type Home = {
   price: number;
 };
 
-export type Guess = "higher" | "lower";
+export type Side = "left" | "right";
+
+export const otherSide = { left: "right", right: "left" } as const;
 
 export const pricesFrom = data.month;
 
@@ -76,10 +78,19 @@ export function nextHome(current: Home, streak: number): Home {
   return show(pick(others.filter((h) => h.price !== current.price)));
 }
 
-export function isCorrect(known: Home, mystery: Home, guess: Guess): boolean {
-  return guess === "higher"
-    ? mystery.price > known.price
-    : mystery.price < known.price;
+export function dearerSide(pair: Record<Side, { price: number }>): Side {
+  return pair.left.price > pair.right.price ? "left" : "right";
+}
+
+/**
+ * The dearer home stays for the next round, unless it was already the dearer
+ * one last time. Then it goes, so one expensive home can't stay all game.
+ */
+export function sideToReplace(
+  pair: Record<Side, { price: number; wins: number }>,
+): Side {
+  const dearer = dearerSide(pair);
+  return pair[dearer].wins > 0 ? dearer : otherSide[dearer];
 }
 
 const pounds = new Intl.NumberFormat("en-GB", {

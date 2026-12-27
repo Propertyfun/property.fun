@@ -10,7 +10,7 @@ export async function generateMetadata(
     {
       name: "Higher or Lower",
       description:
-        "Does the next home cost more or less? Test your knowledge of UK house prices.",
+        "Which property costs more? Test your knowledge of UK house prices.",
       path: "higher-or-lower",
     },
     parent,
