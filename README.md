@@ -16,6 +16,7 @@ npm run update-prices   # latest house prices for the Higher or Lower game
 
 - `src/app/page.tsx`: the page
 - `src/games/higher-or-lower/`: the Higher or Lower game, served at `/higher-or-lower/`
+- `src/games/auctioneer/`: the Who Wants to Be an Auctioneer? game, served at `/who-wants-to-be-an-auctioneer/`. Its questions are in `questions.ts`
 - `src/app/terms`, `privacy`, `contact`: the information pages. Update the privacy page before collecting any new data
 - `src/components/scene.tsx`: the landscape behind the logo
 - `src/app/globals.css`: brand colours, type sizes and animations

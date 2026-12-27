@@ -25,6 +25,8 @@
 
   --animate-bump: bump 0.4s ease-out;
   --animate-fade-in: fade-in 0.5s 0.35s ease-out both;
+  --animate-gavel-wave: gavel-wave 0.8s ease-in-out infinite;
+  --animate-gavel-strike: gavel-strike 0.7s ease-in both;
 
   @keyframes pop {
     from {
@@ -67,6 +69,27 @@
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+  /* The auctioneer's arm: waving before the hammer falls, then bringing it down */
+  @keyframes gavel-wave {
+    50% {
+      transform: rotate(-12deg);
+    }
+  }
+  @keyframes gavel-strike {
+    25% {
+      transform: rotate(-22deg);
+    }
+    50% {
+      transform: rotate(62deg);
+    }
+    65% {
+      transform: rotate(48deg);
+    }
+    80%,
+    to {
+      transform: rotate(62deg);
     }
   }
 }

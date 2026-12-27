@@ -63,6 +63,13 @@ export default function Terms() {
         property. Speak to a qualified professional instead.
       </p>
 
+      <h2>Quiz answers are not advice</h2>
+      <p>
+        Quiz questions simplify the law and industry practice, and may be out of
+        date or contain mistakes. Don’t rely on them when buying, selling or
+        running an auction. Any money shown in a quiz is pretend.
+      </p>
+
       <h2>Who owns what</h2>
       <p>
         The code for {site.name} is open source. You can copy, change and share

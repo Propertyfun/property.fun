@@ -24,7 +24,7 @@ If you share a modified version, or let people use one over a network such as a 
 
 ## Artwork
 
-The homes, hills, skyline and clouds are drawn in code, in `src/components/scene.tsx`, `src/components/clouds.tsx` and `src/games/higher-or-lower/home-art.tsx`. To use them outside the code, you can choose CC BY-SA 4.0 instead. Credit "Property.fun" and link to https://property.fun.
+The homes, hills, skyline, clouds and auctioneer are drawn in code, in `src/components/scene.tsx`, `src/components/clouds.tsx`, `src/games/higher-or-lower/home-art.tsx` and `src/games/auctioneer/auctioneer-art.tsx`. To use them outside the code, you can choose CC BY-SA 4.0 instead. Credit "Property.fun" and link to https://property.fun.
 
 ## Name and logo
 
