@@ -3,6 +3,7 @@
 @theme {
   --color-navy: #011c54;
   --color-ground: #0156c4;
+  --color-grass: #1f7a12;
   --color-roof: #dc1f1a;
   --color-sun: #ffd60a;
   --color-sun-light: #ffe557;
@@ -17,8 +18,11 @@
   --text-button: clamp(1rem, 2.4svh, 1.2rem);
 
   --animate-pop: pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-  --animate-drift: drift 24s ease-in-out infinite alternate;
-  --animate-drift-slow: drift 38s ease-in-out infinite alternate-reverse;
+  --animate-float: float 150s linear infinite;
+  --animate-roll-in: roll-in 0.8s ease-in-out both;
+  --animate-slide-over: slide-over 0.8s ease-in-out both;
+  --animate-bump: bump 0.4s ease-out;
+  --animate-fade-in: fade-in 0.5s 0.35s ease-out both;
 
   @keyframes pop {
     from {
@@ -26,9 +30,43 @@
       opacity: 0;
     }
   }
-  @keyframes drift {
-    to {
-      transform: translateX(90px);
+  @keyframes float {
+    from {
+      transform: translateX(-100%);
     }
+    to {
+      transform: translateX(100vw);
+    }
+  }
+  /* A new home arriving over the hill from the right */
+  @keyframes roll-in {
+    from {
+      transform: rotate(17deg);
+      opacity: 0;
+    }
+  }
+  /* A home's details following it from the right column to the left */
+  @keyframes slide-over {
+    from {
+      transform: translateX(calc(100% + 12px));
+    }
+  }
+  /* A price landing on its final figure */
+  @keyframes bump {
+    40% {
+      transform: scale(1.18);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  /* Tailwind leaves buttons with the default arrow cursor */
+  button {
+    cursor: pointer;
   }
 }

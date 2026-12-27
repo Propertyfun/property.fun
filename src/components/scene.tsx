@@ -1,7 +1,11 @@
+import type { ReactNode } from "react";
+import { Clouds } from "./clouds";
+
 /**
  * The landscape behind the logo. It uses the logo artwork's coordinate system
  * (1254 units wide), so the hill and skyline line up with it at every size and
- * spill out past the viewBox to the edges of the screen.
+ * spill out past the viewBox to the edges of the screen. Children are drawn
+ * standing behind the brow of the hill.
  */
 
 type Building = {
@@ -42,22 +46,6 @@ const buildings: Building[] = [
   { x: 2620, width: 160, top: 500, lit: "111000" },
 ];
 
-const nearClouds = [
-  "translate(172 147)",
-  "translate(1500 60) scale(1.3)",
-  "translate(-1150 190) scale(.9)",
-];
-
-const farClouds = [
-  "translate(935 207) scale(.74)",
-  "translate(-620 30) scale(1.2)",
-  "translate(2150 200) scale(.8)",
-  "translate(640 -220)",
-];
-
-const cloudPath =
-  "M34 122a34 34 0 0 1-2-76 38 38 0 0 1 32 4 56 56 0 0 1 110-3 38 38 0 1 1 10 75Z";
-
 const hillPath =
   "M-3200 740C-2500 650-1900 790-1300 800S-250 739 0 665.7Q627 482.3 1254 665.7C1504 739 1900 830 2500 790S3700 700 4500 760V5000H-3200Z";
 
@@ -79,93 +67,87 @@ function Windows({ x, width, top, lit = "" }: Building) {
   );
 }
 
-function Clouds({ at, className }: { at: string[]; className: string }) {
+export function Scene({ children }: { children?: ReactNode }) {
   return (
-    <g className={`${className} motion-reduce:animate-none`}>
-      {at.map((transform) => (
-        <use key={transform} href="#cloud" transform={transform} />
-      ))}
-    </g>
-  );
-}
+    <>
+      <svg
+        viewBox="0 100 1254 1045"
+        aria-hidden="true"
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        <defs>
+          <linearGradient
+            id="sky"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="-500"
+            x2="0"
+            y2="700"
+          >
+            <stop offset="0" stopColor="#003a9e" />
+            <stop offset=".55" stopColor="#0150bd" />
+            <stop offset=".8" stopColor="#0180e8" />
+            <stop offset="1" stopColor="#02aafd" />
+          </linearGradient>
+        </defs>
+        <rect {...canvas} y={-3000} height={4200} fill="url(#sky)" />
+      </svg>
+      <Clouds />
+      <svg
+        viewBox="0 100 1254 1045"
+        aria-hidden="true"
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        <defs>
+          <linearGradient
+            id="ground"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="640"
+            x2="0"
+            y2="2300"
+          >
+            <stop offset="0" stopColor="#0150b0" />
+            <stop offset=".2" stopColor="#0157c6" />
+            <stop offset="1" stopColor="#013da1" />
+          </linearGradient>
+          <filter
+            id="soft"
+            filterUnits="userSpaceOnUse"
+            {...canvas}
+            y={400}
+            height={4600}
+          >
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
+          <path id="hill" d={hillPath} />
+        </defs>
+        <g fill="#0157bd">
+          {buildings.map(({ x, width, top }) => (
+            <rect
+              key={x}
+              x={x}
+              y={top}
+              width={width}
+              height={1000 - top}
+              rx={12}
+            />
+          ))}
+        </g>
+        <g fill="#f4ee8e">
+          {buildings.map((building) => (
+            <Windows key={building.x} {...building} />
+          ))}
+        </g>
 
-export function Scene() {
-  return (
-    <svg
-      viewBox="0 100 1254 1045"
-      aria-hidden="true"
-      className="absolute inset-0 size-full overflow-visible"
-    >
-      <defs>
-        <linearGradient
-          id="sky"
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="-500"
-          x2="0"
-          y2="700"
-        >
-          <stop offset="0" stopColor="#003a9e" />
-          <stop offset=".55" stopColor="#0150bd" />
-          <stop offset=".8" stopColor="#0180e8" />
-          <stop offset="1" stopColor="#02aafd" />
-        </linearGradient>
-        <linearGradient
-          id="ground"
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="640"
-          x2="0"
-          y2="2300"
-        >
-          <stop offset="0" stopColor="#0150b0" />
-          <stop offset=".2" stopColor="#0157c6" />
-          <stop offset="1" stopColor="#013da1" />
-        </linearGradient>
-        <linearGradient id="puff" x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".5" stopColor="#fff" />
-          <stop offset="1" stopColor="#c3e4fd" />
-        </linearGradient>
-        <filter
-          id="soft"
-          filterUnits="userSpaceOnUse"
-          {...canvas}
-          y={400}
-          height={4600}
-        >
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-        <path id="cloud" fill="url(#puff)" d={cloudPath} />
-        <path id="hill" d={hillPath} />
-      </defs>
+        {children}
 
-      <rect {...canvas} y={-3000} height={4200} fill="url(#sky)" />
-      <Clouds at={nearClouds} className="animate-drift" />
-      <Clouds at={farClouds} className="animate-drift-slow" />
-
-      <g fill="#0157bd">
-        {buildings.map(({ x, width, top }) => (
-          <rect
-            key={x}
-            x={x}
-            y={top}
-            width={width}
-            height={1000 - top}
-            rx={12}
-          />
-        ))}
-      </g>
-      <g fill="#f4ee8e">
-        {buildings.map((building) => (
-          <Windows key={building.x} {...building} />
-        ))}
-      </g>
-
-      {/* Stacked copies of one curve: highlight, grass, shade, then ground */}
-      <use href="#hill" fill="#dff734" />
-      <use href="#hill" y={12} fill="#bceb19" />
-      <use href="#hill" y={42} fill="#7ccf0b" />
-      <use href="#hill" y={76} fill="url(#ground)" filter="url(#soft)" />
-    </svg>
+        {/* Stacked copies of one curve: highlight, grass, shade, then ground */}
+        <use href="#hill" fill="#dff734" />
+        <use href="#hill" y={12} fill="#bceb19" />
+        <use href="#hill" y={42} fill="#7ccf0b" />
+        <use href="#hill" y={76} fill="url(#ground)" filter="url(#soft)" />
+      </svg>
+    </>
   );
 }

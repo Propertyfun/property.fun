@@ -1,5 +1,7 @@
 import Image from "next/image";
 import logo from "@/assets/logo.webp";
+import { buttonClass } from "@/components/button";
+import { FooterLinks } from "@/components/footer-links";
 import { LinkedInIcon } from "@/components/linkedin-icon";
 import { Scene } from "@/components/scene";
 import { site } from "@/config";
@@ -28,14 +30,14 @@ const structuredData = {
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-[2svh] pb-[max(3svh,env(safe-area-inset-bottom))] text-center">
+    <main className="relative flex min-h-svh flex-col items-center overflow-hidden px-5 pt-[2svh] pb-[max(3svh,env(safe-area-inset-bottom))] text-center">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="relative aspect-[1254/1045] w-[min(100vw-16px,70svh,860px)] flex-none">
+      <div className="relative aspect-[1254/1045] mt-auto w-[min(100vw-16px,70svh,860px)] flex-none [@media(max-height:480px)]:w-[60svh]">
         <Scene />
         <h1>
           <Image
@@ -59,12 +61,13 @@ export default function Home() {
           href={site.linkedin}
           target="_blank"
           rel="noopener"
-          className="inline-flex min-h-11 items-center gap-[0.55em] rounded-full border-4 border-navy bg-sun px-[1.2em] py-[0.4em] text-button font-semibold text-navy transition hover:-translate-y-0.5 hover:bg-sun-light focus-visible:outline-4 focus-visible:outline-offset-3 focus-visible:outline-white active:translate-y-px motion-reduce:transition-none"
+          className={`${buttonClass} hover:-translate-y-0.5`}
         >
           <LinkedInIcon className="size-[1.15em]" />
           Follow us on LinkedIn
         </a>
       </div>
+      <FooterLinks className="relative mt-auto pt-[1.5svh] text-sm font-medium" />
     </main>
   );
 }

@@ -2,11 +2,13 @@
   "name": "propertyfun",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "update-prices": "node scripts/update-prices.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
